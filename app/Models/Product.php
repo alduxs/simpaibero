@@ -27,7 +27,7 @@ class Product extends Model
     public function portada()
     {
         // Usamos hasOne a través de la relación de galería
-        return $this->hasOne(Image::class, 'imageGalleryId', 'productGalleryId')->oldest();
+        return $this->hasOne(Image::class, 'imageGalleryId', 'productGalleryId')->orderBy('imagePosition', 'asc');
     }
 
     public function imagenes()
