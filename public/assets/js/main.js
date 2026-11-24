@@ -373,9 +373,9 @@ window.onload = (event) => {
     }
 
     /* ANCHO BODY */
-    /*const body = document.body;
+    const body = document.body;
     const html = document.documentElement;
-    const anchoBody = Math.max(body.scrollWidth, body.offsetWidth, html.clientWidth, html.scrollWidth, html.offsetWidth);*/
+    const anchoBody = Math.max(body.scrollWidth, body.offsetWidth, html.clientWidth, html.scrollWidth, html.offsetWidth);
     //body.style.width = `${anchoPantalla}px`;
     //body.style.setProperty('--ancho-body', `${anchoBody}px`);
     //console.log("Ancho del body: " + anchoBody + "px");

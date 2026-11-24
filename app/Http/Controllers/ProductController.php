@@ -312,10 +312,10 @@ class ProductController extends Controller
     {
 
         $find = 2;
-        $productos = Product::orderBy('productActiv','desc')
+        $productos = Product::where('productActiv', 1)
+                            ->orderBy('productActiv','desc')
                             ->orderBy('productCategoryId','asc')
                             ->orderBy('productPosition','asc')
-                            //->with(['getCategoria', 'getGallery'])
                             ->with(['getCategoria', 'portada'])
                             ->get();
 
