@@ -1379,7 +1379,14 @@ $font-link-color-grey: #575757;
     text-align: start;
     font-size: 1.7rem;
   }
+  /* PRODUCTOS */
+  .section-productos {
+    padding: 60px 25px 60px;
+  }
   /* UN PRODUCTO */
+  .section-unproducto {
+    padding: 60px 25px 60px;
+  }
   .section-unproducto .imagenes .imagen-pincipal {
     height: 600px;
     background-size: contain;
@@ -1394,14 +1401,6 @@ $font-link-color-grey: #575757;
   .section-unproducto .texto h1 {
     font-size: 1.8rem;
     margin-bottom: 30px;
-  }
-  /* PRODUCTOS */
-  .section-productos {
-    padding: 60px 25px 60px;
-  }
-  /* UN PRODUCTO */
-  .section-unproducto {
-    padding: 60px 25px 60px;
   }
 }
 @media (min-width: 1200px) {
