@@ -433,8 +433,19 @@
                                 <div class="invalid-feedback" id="invalid-message"></div>
                             </div>
 
+                            <div class="mb-3">
+                                @if (config('services.recaptcha.site_key'))
+                                    <div class="g-recaptcha" data-sitekey="{{ config('services.recaptcha.site_key') }}" data-callback="recaptchaVerified"></div>
+                                    <div class="invalid-feedback" id="invalid-captcha"></div>
+                                @else
+                                    <div class="alert alert-warning" role="alert">
+                                        El formulario de contacto no está configurado. Por favor, intente más tarde.
+                                    </div>
+                                @endif
+                            </div>
+
                             <!---->
-                            <p class="text-end"><button type="submit" class="link-buton">Enviar</button></p>
+                            <p class="text-end"><button type="submit" class="link-buton" @disabled(!config('services.recaptcha.site_key'))>Enviar</button></p>
 
                         </form>
                     </div>
@@ -469,7 +480,19 @@
   </div>
 </div>
 
+@if (config('services.recaptcha.site_key'))
+    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+@endif
+
 <script>
+function recaptchaVerified() {
+    const captchaError = document.getElementById('invalid-captcha');
+    if (captchaError) {
+        captchaError.classList.add('invalid-feedback');
+        captchaError.innerHTML = '';
+    }
+}
+
 document.addEventListener('DOMContentLoaded', function(){
 
     const emailModal = document.getElementById("emailModal");
@@ -530,6 +553,13 @@ document.addEventListener('DOMContentLoaded', function(){
                 document.getElementById('invalid-message').classList.remove('invalid-feedback');
                 document.getElementById('invalid-message').innerHTML = '<div class="alert alert-danger" style="padding: 8px;font-size: 12px;">' + messageErr + '</div>';
             }
+            return;
+        }
+
+        const captchaError = document.getElementById('invalid-captcha');
+        if (captchaError && (!window.grecaptcha || !grecaptcha.getResponse())) {
+            captchaError.classList.remove('invalid-feedback');
+            captchaError.innerHTML = '<div class="alert alert-danger" style="padding: 8px;font-size: 12px;">Confirme que no es un robot.</div>';
             return;
         }
 

@@ -35,4 +35,8 @@ return [
         ],
     ],
 
+    'recaptcha' => [
+        'site_key' => env('GOOGLE_RECAPTCHA_SITE_KEY'),
+    ],
+
 ];

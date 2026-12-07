@@ -1,6 +1,10 @@
 <?php
 header('Content-Type: application/json; charset=utf-8');
 
+$projectRoot = dirname(__DIR__, 3);
+require_once $projectRoot . '/vendor/autoload.php';
+\Dotenv\Dotenv::createImmutable($projectRoot)->safeLoad();
+
 $raw = filter_input_array(INPUT_POST);
 
 $name = isset($raw['name']) ? trim(strip_tags($raw['name'])) : '';
@@ -19,6 +23,53 @@ if (empty($email) || !filter_var($email, FILTER_VALIDATE_EMAIL)) $errors[] = 'El
 
 if (!empty($errors)){
 	echo json_encode(['success' => false, 'message' => 'Error de validación', 'errors' => $errors]);
+	exit;
+}
+
+$recaptchaSecret = $_ENV['GOOGLE_RECAPTCHA_SECRET_KEY'] ?? $_SERVER['GOOGLE_RECAPTCHA_SECRET_KEY'] ?? getenv('GOOGLE_RECAPTCHA_SECRET_KEY');
+$captchaResponse = isset($raw['g-recaptcha-response']) ? trim($raw['g-recaptcha-response']) : '';
+if (!$recaptchaSecret) {
+	http_response_code(503);
+	echo json_encode(['success' => false, 'message' => 'El servicio de verificación no está configurado.']);
+	exit;
+}
+if ($captchaResponse === '') {
+	http_response_code(422);
+	echo json_encode(['success' => false, 'message' => 'Confirme que no es un robot.']);
+	exit;
+}
+
+$verifyRequest = curl_init('https://www.google.com/recaptcha/api/siteverify');
+if ($verifyRequest === false) {
+	http_response_code(502);
+	echo json_encode(['success' => false, 'message' => 'No se pudo verificar el CAPTCHA. Intente más tarde.']);
+	exit;
+}
+curl_setopt_array($verifyRequest, [
+	CURLOPT_POST => true,
+	CURLOPT_POSTFIELDS => http_build_query([
+		'secret' => $recaptchaSecret,
+		'response' => $captchaResponse,
+		'remoteip' => $_SERVER['REMOTE_ADDR'] ?? '',
+	]),
+	CURLOPT_RETURNTRANSFER => true,
+	CURLOPT_CONNECTTIMEOUT => 5,
+	CURLOPT_TIMEOUT => 10,
+]);
+$verifyResponse = curl_exec($verifyRequest);
+$verifyStatus = curl_getinfo($verifyRequest, CURLINFO_HTTP_CODE);
+$verifyError = curl_errno($verifyRequest);
+curl_close($verifyRequest);
+$captchaResult = is_string($verifyResponse) ? json_decode($verifyResponse, true) : null;
+
+if ($verifyError !== 0 || $verifyStatus !== 200 || !is_array($captchaResult)) {
+	http_response_code(502);
+	echo json_encode(['success' => false, 'message' => 'No se pudo verificar el CAPTCHA. Intente más tarde.']);
+	exit;
+}
+if (empty($captchaResult['success'])) {
+	http_response_code(422);
+	echo json_encode(['success' => false, 'message' => 'La verificación CAPTCHA no fue válida. Intente nuevamente.']);
 	exit;
 }
 

@@ -21,6 +21,17 @@ Laravel is a web application framework with expressive, elegant syntax. We belie
 
 Laravel is accessible, powerful, and provides tools required for large, robust applications.
 
+## Contact form CAPTCHA
+
+The contact form uses the Google reCAPTCHA v2 checkbox. Register the site and its domains in the [Google reCAPTCHA admin console](https://www.google.com/recaptcha/admin), then add the site and secret keys to `.env`:
+
+```env
+GOOGLE_RECAPTCHA_SITE_KEY=your-site-key
+GOOGLE_RECAPTCHA_SECRET_KEY=your-secret-key
+```
+
+Clear Laravel's cached configuration after changing these values (`php artisan config:clear`). The form stays disabled until the site key is configured, and the email endpoint verifies each response with Google before sending. Ensure PHP's cURL extension is enabled.
+
 ## Learning Laravel
 
 Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
