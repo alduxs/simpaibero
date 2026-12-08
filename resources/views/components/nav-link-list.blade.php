@@ -17,7 +17,7 @@
     $menuExpanded = $expanded || request()->is('text/*');
 @endphp
 
-<li class="side-nav-item">
+<li class="side-nav-item {{ $menuExpanded ? 'active' : '' }}">
     <a data-bs-toggle="collapse" href="#{{$namelink}}" aria-expanded="{{ $menuExpanded ? 'true' : 'false' }}" aria-controls="{{$namelink}}"
         class="side-nav-link {{ $menuExpanded ? '' : 'collapsed' }}">
         <span class="menu-icon"><i class="ti ti-files"></i></span>
