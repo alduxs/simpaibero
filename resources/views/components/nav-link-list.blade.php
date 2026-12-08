@@ -11,14 +11,20 @@
     {{ $slot }}
 </a>
 --}}
+@props(['namelink', 'linkList', 'expanded' => false])
+
+@php
+    $menuExpanded = $expanded || request()->is('text/*');
+@endphp
+
 <li class="side-nav-item">
-    <a data-bs-toggle="collapse" href="#{{$namelink}}" aria-expanded="false" aria-controls="{{$namelink}}"
-        class="side-nav-link collapsed">
+    <a data-bs-toggle="collapse" href="#{{$namelink}}" aria-expanded="{{ $menuExpanded ? 'true' : 'false' }}" aria-controls="{{$namelink}}"
+        class="side-nav-link {{ $menuExpanded ? '' : 'collapsed' }}">
         <span class="menu-icon"><i class="ti ti-files"></i></span>
         <span class="menu-text" data-lang="{{$namelink}}">{{$namelink}}</span>
         <span class="menu-arrow"></span>
     </a>
-    <div class="collapse" id="{{$namelink}}" style="">
+    <div class="collapse {{ $menuExpanded ? 'show' : '' }}" id="{{$namelink}}" style="">
         <ul class="sub-menu">
             <li class="side-nav-item">
                 <a href="{{ url($linkList) }}" class="side-nav-link">

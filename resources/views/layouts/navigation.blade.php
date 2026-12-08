@@ -40,10 +40,10 @@
                     <x-nav-link-list namelink="Textos" linkList="/texts">
                     </x-nav-link-list>
 
-                    <x-nav-link namelink="Productos" linkList="/products" linkAdd="/product/create">
+                    <x-nav-link namelink="Productos" linkList="/products" linkAdd="/product/create" :expanded="request()->is('related-products/*')">
                     </x-nav-link>
 
-                    <x-nav-link namelink="Usuarios" linkList="/users" linkAdd="/user/create">
+                    <x-nav-link namelink="Usuarios" linkList="/users" linkAdd="/user/create" :expanded="request()->is('user/*')">
                     </x-nav-link>
 
                     {{--
