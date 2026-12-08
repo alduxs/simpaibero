@@ -75,7 +75,7 @@
 
                     @if($categoria == 0)
                     <div class="row" data-aos="fade-right" data-aos-delay="50" data-aos-duration="1000"
-                        id="{{ Str::lower(Str::ascii($categoryName ?: 'sin-categoria')) }}">
+                        id="{{ str_replace(' ', '-', Str::lower(Str::ascii($categoryName ?: 'sin-categoria'))) }}">
 
                         @if (filled($categoryName))
                         <div class="col-12">
@@ -101,7 +101,7 @@
                         @else
                     </div>
                     <div class="row" data-aos="fade-right" data-aos-delay="50" data-aos-duration="1000"
-                        id="{{ Str::lower(Str::ascii($categoryName ?: 'sin-categoria')) }}">
+                        id="{{ str_replace(' ', '-', Str::lower(Str::ascii($categoryName ?: 'sin-categoria'))) }}">
 
                         @if (filled($categoryName))
                         <div class="col-12">

@@ -53,7 +53,7 @@
 
 
     <!-- Main -->
-    <script src="{{ asset('assets/js/main.js?v=6') }}"></script>
+    <script src="{{ asset('assets/js/main.js?v=9') }}"></script>
 
     <!-- Main -->
     <script src="{{ asset('assets/js/animacion.js') }}"></script>

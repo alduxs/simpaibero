@@ -1095,7 +1095,8 @@ $font-link-color-grey: #575757;
     font-size: 1.3rem;
   }
   .model1b h3 {
-    font-size: 1.2rem;
+    font-size: 1.1rem;
+    height: 45px;
   }
   .model2 .contenido-texto h2 {
     font-size: 1.6rem;
@@ -1274,7 +1275,8 @@ $font-link-color-grey: #575757;
     font-size: 1.7rem;
   }
   .model1b h3 {
-    font-size: 1.3rem;
+    font-size: 1.1rem;
+    height: 45px;
   }
   .model2 .contenido-texto h2 {
     font-size: 2rem;

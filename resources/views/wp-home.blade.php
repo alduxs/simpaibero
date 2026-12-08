@@ -293,56 +293,79 @@
                 <div class="col-12 col-lg-10 offset-lg-1">
                     <div class="row">
 
-                        <div class="col-12 col-md-6 col-lg-3" data-aos="fade-right" data-aos-delay="100"
+                        <div class="col-12 col-md-6 col-lg-4" data-aos="fade-right" data-aos-delay="100"
                             data-aos-duration="500">
                             <h3>AMASADORAS</h3>
                             <div class="card shadow-box separacion-2-columnas" style="border-radius: 0;">
                                 <img src={{ url('/assets/images/maquina-muestra1.png') }} class="card-img-top"
                                     style="border-radius: 0;">
                                 <div class="card-body">
-                                    <p><a href={{ url('/productos#load-amasadoras') }} class="link-buton-block">Ver más</a></p>
+                                    <p><a href={{ url('/productos#load@amasadoras') }} class="link-buton-block">Ver más</a></p>
                                 </div>
                             </div>
 
                         </div>
 
-                        <div class="col-12 col-md-6 col-lg-3" data-aos="fade-right" data-aos-delay="600"
+                        <div class="col-12 col-md-6 col-lg-4" data-aos="fade-right" data-aos-delay="600"
                             data-aos-duration="500">
                             <h3>BATIDORAS</h3>
                             <div class="card shadow-box separacion-2-columnas" style="border-radius: 0;">
                                 <img src={{ url('/assets/images/maquina-muestra2.png') }} class="card-img-top"
                                     style="border-radius: 0;">
                                 <div class="card-body">
-                                    <p><a href={{ url('/productos#load-batidoras') }} class="link-buton-block">Ver más</a></p>
+                                    <p><a href={{ url('/productos#load@batidoras') }} class="link-buton-block">Ver más</a></p>
                                 </div>
                             </div>
 
                         </div>
 
-                        <div class="col-12 col-md-6 col-lg-3" data-aos="fade-right" data-aos-delay="1100"
+                        <div class="col-12 col-md-6 col-lg-4" data-aos="fade-right" data-aos-delay="1100"
                             data-aos-duration="500">
                             <h3>MÁQUINAS</h3>
                             <div class="card shadow-box separacion-2-columnas" style="border-radius: 0;">
                                 <img src={{ url('/assets/images/maquina-muestra3.png') }} class="card-img-top"
                                     style="border-radius: 0;">
                                 <div class="card-body">
-                                    <p><a href={{ url('/productos#load-maquinas') }} class="link-buton-block">Ver más</a></p>
+                                    <p><a href={{ url('/productos#load@maquinas') }} class="link-buton-block">Ver más</a></p>
                                 </div>
                             </div>
 
                         </div>
 
-                        <div class="col-12 col-md-6 col-lg-3" data-aos="fade-right" data-aos-delay="1700"
+                        <div class="col-12 col-md-6 col-lg-4" data-aos="fade-right" data-aos-delay="100"
                             data-aos-duration="500">
-                            <h3>HORNOS</h3>
+                            <h3>HORNOS Y CÁMARAS DE FERMENTACIÓN</h3>
                             <div class="card shadow-box separacion-2-columnas" style="border-radius: 0;">
-                                <img src={{ url('/assets/images/maquina-muestra4.png') }} class="card-img-top"
+                                <img src={{ url('/assets/images/maquina-muestra4.jpg') }} class="card-img-top"
                                     style="border-radius: 0;">
                                 <div class="card-body">
-                                    <p><a href={{ url('/productos#load-hornos') }} class="link-buton-block">Ver más</a></p>
+                                    <p><a href={{ url('/productos#load@hornos-y-camaras-de-fermentacion') }} class="link-buton-block">Ver más</a></p>
                                 </div>
                             </div>
+                        </div>
 
+                        <div class="col-12 col-md-6 col-lg-4" data-aos="fade-right" data-aos-delay="600"
+                            data-aos-duration="500">
+                            <h3>ABATIDORES Y EQUIPOS DE FRÍO</h3>
+                            <div class="card shadow-box separacion-2-columnas" style="border-radius: 0;">
+                                <img src={{ url('/assets/images/maquina-muestra5.jpg') }} class="card-img-top"
+                                    style="border-radius: 0;">
+                                <div class="card-body">
+                                    <p><a href={{ url('/productos#load@abatidores-y-equipos-de-frio') }} class="link-buton-block">Ver más</a></p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-md-6 col-lg-4" data-aos="fade-right" data-aos-delay="1100"
+                            data-aos-duration="500">
+                            <h3>MESAS DE TRABAJO Y ACCESORIOS</h3>
+                            <div class="card shadow-box separacion-2-columnas" style="border-radius: 0;">
+                                <img src={{ url('/assets/images/maquina-muestra6.jpg') }} class="card-img-top"
+                                    style="border-radius: 0;">
+                                <div class="card-body">
+                                    <p><a href={{ url('/productos#load@mesas-de-trabajo-y-accesorios') }} class="link-buton-block">Ver más</a></p>
+                                </div>
+                            </div>
                         </div>
 
                     </div>
